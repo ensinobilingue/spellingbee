@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spelling Bee Practice | Ensino Bilíngue</title>
+  <style>
+    :root {
+      --yellow: #f7c948;
+      --gold: #f4b400;
+      --orange: #f28c28;
+      --black: #111111;
+      --gray: #f5f5f5;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(247, 201, 72, 0.35), transparent 35%),
+        linear-gradient(135deg, #ffffff 0%, #fff7d6 50%, #ffe9a7 100%);
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+      text-align: center;
+      border: 3px solid rgba(244, 180, 0, 0.45);
+    }
+
+    .logo {
+      max-width: 300px;
+      max-height: 145px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 560px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px 18px;
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      font-size: 1.25rem;
+      text-align: center;
+      outline: none;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 4px rgba(244, 180, 0, 0.25);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--black);
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+      min-width: 150px;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .note {
+      margin-top: 24px;
+      font-size: 0.92rem;
+      opacity: 0.78;
+    }
+
+    .bee {
+      font-size: 2.2rem;
+      margin: 8px 0 2px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 14px; }
+      .card { padding: 26px 18px; border-radius: 24px; }
+      button { width: 100%; }
+      .logo { max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="logo.png" alt="Ensino Bilíngue" />
+
+    <div class="bee">🐝</div>
+    <h1>Spelling Bee Practice</h1>
+
+    <p class="subtitle">
+      Digite qualquer palavra em inglês e clique em <strong>Pronunciation</strong> para ouvir a palavra ou em <strong>Spelling</strong> para ouvir letra por letra no inglês americano.
+    </p>
+
+    <label for="wordInput">Type your word:</label>
+    <input id="wordInput" type="text" autocomplete="off" placeholder="example: butterfly" />
+
+    <div class="buttons">
+      <button type="button" onclick="speakWord()">Pronunciation</button>
+      <button type="button" onclick="spellWord()">Spelling</button>
+    </div>
+
+    <p class="note">Pronúncia em inglês americano, quando disponível no navegador.</p>
+  </main>
+
+  <script>
+    const letterNames = {
+      a: 'ay', b: 'bee', c: 'see', d: 'dee', e: 'ee', f: 'ef', g: 'jee',
+      h: 'aych', i: 'eye', j: 'jay', k: 'kay', l: 'el', m: 'em', n: 'en',
+      o: 'oh', p: 'pee', q: 'cue', r: 'ar', s: 'ess', t: 'tee', u: 'you',
+      v: 'vee', w: 'double you', x: 'ex', y: 'why', z: 'zee'
+    };
+
+    function getVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
+    }
+
+    function speak(text, rate = 0.85) {
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      utterance.pitch = 1;
+      const voice = getVoice();
+      if (voice) utterance.voice = voice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function cleanWord() {
+      return document.getElementById('wordInput').value.trim();
+    }
+
+    function speakWord() {
+      speak(cleanWord(), 0.85);
+    }
+
+    function spellWord() {
+      const word = cleanWord().toLowerCase();
+      if (!word) return;
+      const spoken = [...word].map(char => {
+        if (letterNames[char]) return letterNames[char];
+        if (char === '-') return 'hyphen';
+        if (char === ' ') return 'space';
+        return char;
+      }).join(', ');
+      speak(spoken, 0.7);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => getVoice();
+    }
+  </script>
+</body>
+</html>
