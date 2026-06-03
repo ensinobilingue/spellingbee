@@ -5,200 +5,199 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spelling Bee Practice | Ensino Bilíngue</title>
   <style>
-    :root {
-      --yellow: #f7c948;
-      --gold: #f4b400;
-      --orange: #f28c28;
-      --black: #111111;
-      --gray: #f5f5f5;
-      --white: #ffffff;
+    :root{
+      --bg:#fff8df;
+      --card:#ffffff;
+      --text:#151515;
+      --muted:#555555;
+      --yellow:#f7c948;
+      --gold:#e2a900;
+      --black:#111111;
+      --line:#ece0b5;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
       font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
       background:
-        radial-gradient(circle at top left, rgba(247, 201, 72, 0.35), transparent 35%),
-        linear-gradient(135deg, #ffffff 0%, #fff7d6 50%, #ffe9a7 100%);
-      color: var(--black);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+        radial-gradient(circle at top left, rgba(247,201,72,.45), transparent 32%),
+        linear-gradient(135deg, #fffdf4 0%, var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px;
     }
-
-    .card {
-      width: 100%;
-      max-width: 720px;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 28px;
-      padding: 34px 28px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
-      text-align: center;
-      border: 3px solid rgba(244, 180, 0, 0.45);
+    .wrap{width:100%;max-width:820px}
+    .card{
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:0 20px 55px rgba(0,0,0,.12);
+      padding:34px;
+      overflow:hidden;
+      position:relative;
     }
-
-    .logo {
-      max-width: 300px;
-      max-height: 145px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      margin-bottom: 14px;
+    .card:before{
+      content:"";
+      position:absolute;
+      right:-80px;top:-80px;
+      width:220px;height:220px;
+      background:repeating-linear-gradient(60deg, rgba(247,201,72,.22) 0 18px, rgba(0,0,0,.05) 18px 36px);
+      border-radius:50%;
     }
-
-    h1 {
-      margin: 8px 0 10px;
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      letter-spacing: 0.5px;
+    header{position:relative;text-align:center;margin-bottom:24px}
+    .logo{
+      max-width:310px;
+      width:75%;
+      height:auto;
+      object-fit:contain;
+      margin:0 auto 18px;
+      display:block;
     }
-
-    .subtitle {
-      margin: 0 auto 28px;
-      max-width: 560px;
-      font-size: 1.05rem;
-      line-height: 1.5;
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#111;
+      color:#fff;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+      letter-spacing:.2px;
+      margin-bottom:12px;
     }
-
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 10px;
+    h1{
+      margin:0;
+      font-size:clamp(34px, 7vw, 62px);
+      line-height:1;
+      letter-spacing:-1.8px;
     }
-
-    input {
-      width: 100%;
-      max-width: 480px;
-      padding: 16px 18px;
-      border: 3px solid var(--gold);
-      border-radius: 18px;
-      font-size: 1.25rem;
-      text-align: center;
-      outline: none;
-      color: var(--black);
-      background: var(--white);
+    h1 span{color:var(--gold)}
+    .subtitle{
+      margin:16px auto 0;
+      max-width:640px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.55;
     }
-
-    input:focus {
-      box-shadow: 0 0 0 4px rgba(244, 180, 0, 0.25);
+    .practice{
+      position:relative;
+      margin:30px auto 0;
+      max-width:660px;
+      background:#fffdf5;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:22px;
     }
-
-    .buttons {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 22px;
+    label{font-weight:700;display:block;margin-bottom:10px;font-size:16px}
+    input{
+      width:100%;
+      font-size:24px;
+      padding:17px 18px;
+      border:2px solid #111;
+      border-radius:16px;
+      outline:none;
+      background:white;
     }
-
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 15px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--black);
-      background: linear-gradient(135deg, var(--yellow), var(--orange));
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
-      min-width: 150px;
+    input:focus{box-shadow:0 0 0 4px rgba(247,201,72,.35)}
+    .buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    button{
+      border:0;
+      border-radius:16px;
+      padding:16px 14px;
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
     }
-
-    button:active { transform: translateY(1px); }
-
-    .note {
-      margin-top: 24px;
-      font-size: 0.92rem;
-      opacity: 0.78;
+    button:hover{transform:translateY(-1px);box-shadow:0 10px 18px rgba(0,0,0,.12)}
+    .pron{background:var(--yellow);color:#111}
+    .spell{background:#111;color:#fff}
+    .hint{
+      color:#686868;
+      text-align:center;
+      font-size:14px;
+      margin-top:16px;
+      line-height:1.4;
     }
-
-    .bee {
-      font-size: 2.2rem;
-      margin: 8px 0 2px;
-    }
-
-    @media (max-width: 480px) {
-      body { padding: 14px; }
-      .card { padding: 26px 18px; border-radius: 24px; }
-      button { width: 100%; }
-      .logo { max-width: 240px; }
+    .bee{font-size:30px;margin:0 4px}
+    @media(max-width:560px){
+      .card{padding:24px 18px;border-radius:22px}
+      .buttons{grid-template-columns:1fr}
+      .subtitle{font-size:16px}
+      input{font-size:21px}
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="logo" src="logo.png" alt="Ensino Bilíngue" />
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <img class="logo" src="logo.png" alt="Ensino Bilíngue" />
+        <div class="badge"><span>🐝</span> English Practice</div>
+        <h1>Spelling <span>Bee</span></h1>
+        <p class="subtitle">Digite uma palavra em inglês para ouvir a pronúncia ou treinar a soletração letra por letra em inglês americano.</p>
+      </header>
 
-    <div class="bee">🐝</div>
-    <h1>Spelling Bee Practice</h1>
-
-    <p class="subtitle">
-      Digite qualquer palavra em inglês e clique em <strong>Pronunciation</strong> para ouvir a palavra ou em <strong>Spelling</strong> para ouvir letra por letra no inglês americano.
-    </p>
-
-    <label for="wordInput">Type your word:</label>
-    <input id="wordInput" type="text" autocomplete="off" placeholder="example: butterfly" />
-
-    <div class="buttons">
-      <button type="button" onclick="speakWord()">Pronunciation</button>
-      <button type="button" onclick="spellWord()">Spelling</button>
-    </div>
-
-    <p class="note">Pronúncia em inglês americano, quando disponível no navegador.</p>
+      <div class="practice">
+        <label for="word">Type your word:</label>
+        <input id="word" type="text" placeholder="example: butterfly" autocomplete="off" />
+        <div class="buttons">
+          <button class="pron" onclick="speakWord()">Pronunciation</button>
+          <button class="spell" onclick="spellWord()">Spelling</button>
+        </div>
+        <p class="hint">Use palavras em inglês. Em celulares, toque no botão novamente se o áudio demorar para iniciar.</p>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const letterNames = {
-      a: 'ay', b: 'bee', c: 'see', d: 'dee', e: 'ee', f: 'ef', g: 'jee',
-      h: 'aych', i: 'eye', j: 'jay', k: 'kay', l: 'el', m: 'em', n: 'en',
-      o: 'oh', p: 'pee', q: 'cue', r: 'ar', s: 'ess', t: 'tee', u: 'you',
-      v: 'vee', w: 'double you', x: 'ex', y: 'why', z: 'zee'
-    };
+<script>
+  const letterNames = {
+    a:'A', b:'B', c:'C', d:'D', e:'E', f:'F', g:'G', h:'H', i:'I', j:'J', k:'K', l:'L', m:'M',
+    n:'N', o:'O', p:'P', q:'Q', r:'R', s:'S', t:'T', u:'U', v:'V', w:'W', x:'X', y:'Y', z:'Z'
+  };
 
-    function getVoice() {
-      const voices = window.speechSynthesis.getVoices();
-      return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
-    }
+  function getVoice(){
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
+  }
 
-    function speak(text, rate = 0.85) {
-      if (!text) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = rate;
-      utterance.pitch = 1;
-      const voice = getVoice();
-      if (voice) utterance.voice = voice;
-      window.speechSynthesis.speak(utterance);
-    }
+  function say(text, rate = 0.82){
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = rate;
+    utterance.pitch = 1;
+    const voice = getVoice();
+    if(voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+  }
 
-    function cleanWord() {
-      return document.getElementById('wordInput').value.trim();
-    }
+  function cleanWord(){
+    return document.getElementById('word').value.trim();
+  }
 
-    function speakWord() {
-      speak(cleanWord(), 0.85);
-    }
+  function speakWord(){
+    const word = cleanWord();
+    if(!word){ alert('Digite uma palavra primeiro.'); return; }
+    say(word, 0.86);
+  }
 
-    function spellWord() {
-      const word = cleanWord().toLowerCase();
-      if (!word) return;
-      const spoken = [...word].map(char => {
-        if (letterNames[char]) return letterNames[char];
-        if (char === '-') return 'hyphen';
-        if (char === ' ') return 'space';
-        return char;
-      }).join(', ');
-      speak(spoken, 0.7);
+  function spellWord(){
+    const word = cleanWord().toLowerCase();
+    if(!word){ alert('Digite uma palavra primeiro.'); return; }
+    const parts = [];
+    for(const char of word){
+      if(letterNames[char]) parts.push(letterNames[char]);
+      else if(char === '-') parts.push('hyphen');
+      else if(char === ' ') parts.push('space');
     }
+    say(parts.join('. '), 0.62);
+  }
 
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => getVoice();
-    }
-  </script>
+  window.speechSynthesis.onvoiceschanged = () => getVoice();
+</script>
 </body>
 </html>
